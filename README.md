@@ -92,7 +92,8 @@ In production this would use **dynamic RLS**: a user-to-institution mapping tabl
 ├── data/raw/      NIH RePORTER export (unmodified)
 ├── dax/           DAX measure definitions
 ├── docs/          Data notes and glossary
-└── screenshots/   Dashboard, model and RLS screenshots
+├── screenshots/   Dashboard, model and RLS screenshots
+└── nih_grants_dashboard.pbix   Power BI file (open in Power BI Desktop)
 ```
 
 ## Tools
