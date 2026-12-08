@@ -32,6 +32,20 @@ Example: Application ID 9693299 (FY2019) has `Total Cost` = 2,044,953 on both ro
 
 **Decision:** all funding measures use the `… Cost IC` columns.
 
+## Sub-project rows (blank costs)
+
+877 rows have a single space instead of a number in `Total Cost IC`. Of these, 711 are under the "Research Centers" funding mechanism, mostly sub-projects of P30, P50 and P01 center grants. Their costs already roll up into the parent award: for P01CA217797 in FY2019, the parent row shows $1,884,922, and its sub-projects' direct plus indirect costs add up to exactly $1,884,922.
+
+When Power BI converts these columns to whole numbers, the blank cells become errors.
+
+**Decision:** the errors are replaced with null (`Table.ReplaceErrorValues`), not deleted, so the rows stay in the data without adding money twice. The Indirect Cost Rate measure excludes rows where `Total Cost IC` is blank.
+
+## Line breaks inside quoted fields
+
+A few text fields, mainly in `Study Section`, contain line breaks inside quotes. The default CSV import split those records, loading 6,566 rows with 10 errors.
+
+**Decision:** set the source step to ignore quoted line breaks (`QuoteStyle.Csv`), then confirmed the loaded row count (6,548) matched the file.
+
 ## Columns used in the model
 
 | Column | Used in |
